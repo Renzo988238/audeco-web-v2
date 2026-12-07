@@ -278,6 +278,11 @@ h1,h2,h3,strong{font-family:Manrope,sans-serif}
 .home-transparency .section-heading{margin-bottom:40px}
 .transparency-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:26px}
 .transparency-links a{color:var(--blue);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:2px}
+/* Aviso permanente del beneficiario final (texto real, siempre visible; no usa .reveal ni acordeón) */
+.beneficiario-final{margin-top:46px;padding:34px 38px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 22px 22px 0;background:var(--soft);scroll-margin-top:100px}
+.beneficiario-final h3{margin:0 0 16px;color:var(--navy);font-size:27px;line-height:1.2;letter-spacing:-.02em}
+.beneficiario-final p{margin:0 0 14px;max-width:920px;color:var(--ink);font-size:17px;line-height:1.75}
+.beneficiario-final .bf-fecha{margin:18px 0 0;color:var(--muted);font-size:15px;font-weight:700}
 .teaser-section{padding:40px 0 100px}
 .teaser-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .teaser-card{padding:34px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:220px}
@@ -436,6 +441,9 @@ body.modal-open{overflow:hidden}
   .footer-top,.footer-bottom{flex-direction:column;align-items:flex-start}
   .modal-box{padding:30px 25px}
   .home-transparency{padding:60px 0 10px}
+  .beneficiario-final{margin-top:34px;padding:24px 20px;border-radius:0 16px 16px 0;scroll-margin-top:84px}
+  .beneficiario-final h3{font-size:23px}
+  .beneficiario-final p{font-size:16px;line-height:1.7}
   .teaser-section{padding:10px 0 60px}
   .teaser-grid{grid-template-columns:1fr 1fr}
   .teaser-card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:190px;padding:24px 18px}
