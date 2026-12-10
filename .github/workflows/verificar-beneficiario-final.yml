@@ -1,0 +1,41 @@
+name: Verificar aviso del beneficiario final
+
+# El aviso del beneficiario final debe estar siempre en la página de inicio, como texto visible
+# (D. Leg. N.° 1372, art. 6.3 c; D.S. N.° 003-2019-EF, art. 7.3). Este proceso falla si un cambio
+# de la web lo borra, lo esconde o lo deja incompleto, también en un rediseño de la portada.
+# Detalle y procedimiento: .github/REGISTRO-BENEFICIARIO-FINAL.md
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:          # botón «Run workflow» para comprobarlo al momento
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-beneficiario-final-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Revisar el HTML de la portada (ubicación, texto, fecha y datos)
+        run: python .github/scripts/verificar_beneficiario_final.py
+      - name: Instalar el navegador de prueba
+        if: ${{ !cancelled() }}   # la revisión visual corre aunque la del HTML haya fallado
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Revisar la portada en computadora y en celular
+        if: ${{ !cancelled() }}
+        run: node .github/scripts/verificar_beneficiario_final_visual.js
