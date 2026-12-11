@@ -13,7 +13,7 @@ El aviso está en `index.html`, bloque `#beneficiario-final`, dentro de la secci
 1. Texto real que se pueda seleccionar, visible en la página de inicio sin hacer clic. No va en ventana emergente, carrusel, noticia que se desplaza, acordeón cerrado ni imagen. No basta un enlace a otra página.
 2. Permanente: se conserva en todas las versiones futuras de la web, también si se rediseña la portada.
 3. Legible en celular y en computadora, con la misma tipografía del resto de la web.
-4. Solo nombres y cargos de los directivos.
+4. Sin nombres ni datos de los directivos. El tercer párrafo termina en «…órgano que encabeza la estructura de gestión de la asociación.».
 5. Última línea: «Información actualizada al D de mes de AAAA.», con la fecha del día en que se publica, en letras y en hora de Lima.
 
 ## Verificación automática
@@ -27,10 +27,10 @@ Si el proceso falla, el mensaje indica qué regla se rompió. Si el cambio es in
 
 Avisa, pero no bloquea: un cambio que falle puede publicarse igual si se fusiona con `main`. Antes de fusionar, confirmar la marca verde (✓) del proceso. Si se exigiera el proceso como condición en `main` (reglas de rama), habría que dejar pasar al proceso que sincroniza Facebook, porque sube sus cambios directamente a `main`.
 
-## Cómo actualizar el aviso (cambio del Consejo Directivo o del texto)
+## Cómo actualizar el aviso (cambio del texto o de la fecha)
 
-1. Confirmar el cambio con su documento de respaldo (acta o inscripción vigente).
-2. En `index.html`, cambiar los nombres y la fecha de la última línea (fecha del día en que se publica, en letras).
+1. Confirmar el cambio con el chat del archivo administrativo y con su documento de respaldo. Si cambia el Consejo Directivo, el aviso no se modifica por los nombres (no los lleva), pero cambia la declaración ante SUNAT.
+2. En `index.html`, aplicar el cambio indicado. La fecha de la última línea es la del día en que se publica, en letras y en hora de Lima.
 3. Hacer el commit con el prefijo «Beneficiario final:». El historial del aviso se consulta con `git log --grep="Beneficiario final"`.
 4. Esperar la marca verde del proceso de verificación y publicar.
 5. Comprobar en la web en vivo, en celular y en computadora, que el bloque aparece en la portada (si hay caché, limpiarla).
@@ -40,6 +40,6 @@ Avisa, pero no bloquea: un cambio que falle puede publicarse igual si se fusiona
 
 ## Registro de cambios
 
-| N.° | Fecha de publicación | Cambio | Consejo Directivo publicado | Respaldo (documento) | Autorizó | Commit o PR |
-|---|---|---|---|---|---|---|
-| 1 | _pendiente_ | Primera publicación del aviso | Renzo Gabriel Nuñez Yanyachy, presidente; Julio Ronald Nuñez Cisneros, secretario de actas; Juan Percy Velazco Peralta, tesorero | _por completar_ | _por completar_ | _por completar_ |
+| N.° | Fecha de publicación | Cambio | Respaldo (documento) | Autorizó | Commit o PR |
+|---|---|---|---|---|---|
+| 1 | 10/12/2026 | Primera publicación del aviso, sin nombres de directivos | Texto definitivo del archivo administrativo, verificado con la norma el 06/12/2026. Tres Formatos del beneficiario final certificados ante notario el 10/12/2026 | Archivo administrativo de AUDECO (10/12/2026) | Ver `git log --grep="Beneficiario final"` |

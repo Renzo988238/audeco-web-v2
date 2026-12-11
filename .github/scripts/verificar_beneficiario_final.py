@@ -45,6 +45,7 @@ MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6
 FECHA = re.compile(r"^Información actualizada al (\d{1,2}) de (" + "|".join(MESES) + r") de (\d{4})\.$")
 
 FRASES_OBLIGATORIAS = ["Decreto Legislativo N.° 1372", "Decreto Supremo N.° 003-2019-EF", "Consejo Directivo", "AUDECO"]
+FINAL_DEL_TEXTO = "órgano que encabeza la estructura de gestión de la asociación."
 MARCAS_DE_BORRADOR = re.compile(r"\[|\]|DÍA EN QUE|PENDIENTE|\bTODO\b|XXX|lorem", re.I)
 DATOS_PROHIBIDOS = [
     (re.compile(r"\b\d{8}\b"), "un número de 8 dígitos (¿DNI?)"),
@@ -164,6 +165,8 @@ def revisar(html):
     for frase in FRASES_OBLIGATORIAS:
         if frase not in p.texto:
             errores.append(f"Falta en el aviso: «{frase}».")
+    if not cuerpo[-1].endswith(FINAL_DEL_TEXTO):
+        errores.append(f"El último párrafo debe terminar en «…{FINAL_DEL_TEXTO}». El aviso no lleva nombres ni otros datos de los directivos.")
 
     # 3. Última línea: fecha en letras, real y no futura.
     m = FECHA.match(ultima)
@@ -183,7 +186,7 @@ def revisar(html):
     for patron, descripcion in DATOS_PROHIBIDOS:
         hallado = patron.search(p.texto)
         if hallado:
-            errores.append(f"El aviso contiene {descripcion}: «{hallado.group(0)}». Solo van nombres y cargos.")
+            errores.append(f"El aviso contiene {descripcion}: «{hallado.group(0)}». El aviso no lleva datos personales.")
     return errores
 
 
